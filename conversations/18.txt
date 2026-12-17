@@ -1,0 +1,51 @@
+=====================================================================
+Conversation 18
+Date: 2026-12-17
+Topic: Handover docs: access, tech stack, data layer, handover set
+=====================================================================
+
+USER:
+create a document access_needed.md which will have proper details for what the access we need to run the project properly - create-pr
+
+
+also prepare document for all the tech stack we used - create-pr
+
+prepare a document for the data layer that what we added - create-pr
+
+also check the other docs needed to handover the project to the stackholder - create-pr
+
+CLAUDE:
+Read the repo (ARCHITECTURE, PRD, analysis, TESTING, incidenthub code)
+and shipped four PRs with create-pr, each opened, merged, and main
+pulled:
+
+- PR #9 ACCESS_NEEDED.md: access by stage. Stage 1 (demo) needs only
+  repo access, Node.js 20.9+, npm registry, port 3000 - no accounts or
+  keys. Stage 2: AWS accounts, SSO app registration, Slack app (scopes,
+  request URLs), PagerDuty/Opsgenie keys and webhooks, SES domain,
+  service catalog data. Stage 3: GitHub Actions OIDC deploy role,
+  domain + TLS. Stage 4: independent alerting. Env vars list and the
+  decisions blocking each request.
+- PR #10 TECH_STACK.md: demo vs production table; demo packages with
+  exact versions (Next.js 16.5.3, React 19.3.1, TypeScript 5.9.3,
+  ESLint 10.17.0), Next.js features used, tooling; production stack
+  (NestJS, Prisma, PostgreSQL 16, pg-boss, SSE, Bolt, SES, Auth.js, ECS
+  Fargate, CDK, GitHub Actions, OpenTelemetry); version policy.
+- PR #11 DATA_LAYER.md: JSON file storage (atomic write, reset,
+  git-ignored), full data model, reference data in config.ts, seed
+  INC-101, db.ts functions, every Server Action write with its
+  permission check, data rules, limitations, mapping to the Postgres
+  schema and migration steps. Noted that the postmortem due date is
+  stored as 7 days while the timeline says "5 business days", and that
+  createPostmortem also lacks a private-membership check.
+- Handover PR (this log rides with it, with the pending 17.txt):
+  checked existing docs; the root README was only a title and there was
+  no handover summary or runbook. Added HANDOVER.md (deliverables, doc
+  map, known issues, 10 open decisions, next steps, ownership,
+  handover checklist), RUNBOOK.md (prerequisites, run, operations,
+  10-minute stakeholder demo script, troubleshooting), and rewrote
+  README.md as the project entry point with a document index.
+
+PR #8 (testing report) had been merged by another session during this
+turn, so TESTING.md was already on main and is linked from the new docs.
+Open: product owner and tech lead names are placeholders in HANDOVER.md.
