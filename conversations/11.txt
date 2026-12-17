@@ -1,0 +1,13 @@
+=====================================================================
+Conversation 11
+Date: 2026-12-17
+Topic: Merge the conversation-log pull request
+=====================================================================
+
+USER:
+Merge it
+
+CLAUDE:
+Added this log (conversations/11.txt) to the open PR #2 branch
+(chore/log-conversation-10) so a merge-only turn doesn't need yet another
+PR of its own, then merged PR #2 into main and pulled local main.
