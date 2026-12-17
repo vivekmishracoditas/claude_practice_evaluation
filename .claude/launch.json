@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "incidenthub",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "incidenthub",
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    }
+  ]
+}
