@@ -1,0 +1,30 @@
+=====================================================================
+Conversation 21
+Date: 2026-12-17
+Topic: Export three Claude sessions into the repo (create-pr)
+=====================================================================
+
+USER:
+a3c54543-a99b-44b7-bdff-20c678d75bbe
+c9e2164c-eb4f-44cb-9f93-0554fb418b4f
+d90cae71-7d0c-4bec-bc71-5d2abbc36a60
+
+export these sessions and attach to our repo - create-pr
+
+CLAUDE:
+The app's session tools did not recognise the IDs, so Claude found the
+three sessions as raw Claude Code transcripts in the local project folder
+(~/.claude/projects/-Users-coditas-p-Desktop-AIPractice/):
+- d90cae71... "Fetch the repo" (with 24 saved browser screenshots)
+- c9e2164c... "Project handover documentation"
+- a3c54543... "how_to_use.md documentation"
+
+Claude scanned them for secrets (tokens, keys, passwords): none found.
+Because the GitHub repo is public, the user's email address and the
+machine hostname were replaced with [redacted-email] / [redacted-host] in
+the copies; everything else is verbatim and the JSONL stays valid.
+
+Added sessions/<session-id>/ for each (transcript.jsonl, custom-title.json,
+tool-results/) plus sessions/README.md as an index. Shipped via the
+create-pr skill: branch docs/session-transcripts, PR opened against main,
+merged, local main switched back and pulled.
