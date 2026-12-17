@@ -1,0 +1,14 @@
+=====================================================================
+Conversation 17
+Date: 2026-12-17
+Topic: Defer the private-incident check fix
+=====================================================================
+
+USER:
+Not now
+
+CLAUDE:
+Left the known gap (task and note actions don't check private-incident
+membership) unfixed; it stays recorded in TESTING.md Section 4 and
+ARCHITECTURE.md Section 10. This log is left uncommitted on main and
+will go into the next PR that changes another file.
