@@ -24,6 +24,7 @@ Open http://localhost:3000. Needs Node.js 20.9+. Details in [RUNBOOK.md](RUNBOOK
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Demo and production architecture |
 | [TECH_STACK.md](TECH_STACK.md) | Technologies and versions |
 | [DATA_LAYER.md](DATA_LAYER.md) | Demo data storage and mapping to PostgreSQL |
+| [API_ENDPOINTS.md](API_ENDPOINTS.md) | Demo pages and Server Actions, planned REST API |
 | [ACCESS_NEEDED.md](ACCESS_NEEDED.md) | Accounts and permissions to request |
 | [how_to_use.md](how_to_use.md) | Quick setup, dummy users and roles, step-by-step walkthrough |
 | [RUNBOOK.md](RUNBOOK.md) | Run, demo script, reset, troubleshooting |

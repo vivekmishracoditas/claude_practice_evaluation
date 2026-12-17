@@ -1,0 +1,34 @@
+=====================================================================
+Conversation 20
+Date: 2026-12-17
+Topic: Add API_ENDPOINTS.md and ship via create-pr
+=====================================================================
+
+USER:
+create a document for the api endpoints - create-pr
+
+CLAUDE:
+Read src/app/actions.ts, src/lib/types.ts, the pages and components, and
+ARCHITECTURE.md Section 5.4. The demo has no JSON/REST API: reads are
+Next.js pages and writes are Server Actions. Wrote API_ENDPOINTS.md at
+the repo root:
+- Demo pages (GET /, /incidents/new, /incidents/:id,
+  /incidents/:id/postmortem) with access rules.
+- All 12 Server Actions (switchUser, declareIncident, setStatus,
+  setSeverity, updateSummary, assignRole, publishUpdate, addAction,
+  setActionStatus, addNote, createPostmortem, savePostmortem): FormData
+  fields, permission check, and effects, checked against the code.
+- Planned production REST API under /api/v1: conventions (auth,
+  validation, pagination, idempotency, webhook signatures), error format
+  and status codes, endpoint tables for incidents, roles/pages, timeline,
+  updates, tasks, postmortem, Slack/PagerDuty/Opsgenie webhooks and KPI
+  report, with proposed request/response examples.
+- Mapping of each demo action to its production endpoint.
+- Known demo gaps: four actions skip the private-membership check,
+  silent no-ops on permission failure, no enum/transition validation,
+  unknown id throws, postmortem due 7 days vs "5 business days".
+Added the doc to the README document index.
+
+Ran create-pr: branch docs/api-endpoints from latest main, committed
+API_ENDPOINTS.md, README.md and this log, pushed, opened a PR against
+main, merged it, switched back to main and pulled.
