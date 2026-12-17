@@ -1,0 +1,42 @@
+=====================================================================
+Conversation 7
+Date: 2026-12-17
+Topic: Business analysis for an incident management product
+=====================================================================
+
+USER:
+Create a product to solve this problem statement:
+When a production system goes down, engineering teams need to coordinate people, understand what's broken, communicate updates, track actions, and document what happened.
+
+firs lets analyse the problem statement and prepare a doc analysis.md and add all your analysis that what needs to build
+
+act as Business Analyst
+
+CLAUDE:
+Acting as Business Analyst, wrote analysis.md at the repo root (no code
+yet, analysis only). Contents:
+- Problem restated, core insight (tools exist but nothing ties them
+  together; documentation/communication cost most when time is least),
+  and a table analysing each of the five needs: current pain, root
+  cause, what the product must do.
+- Incident lifecycle: Detect, Triage & Declare, Mobilize, Investigate &
+  Mitigate, Resolve, Review & Learn.
+- Stakeholder map and 6 personas (on-call engineer, Incident Commander,
+  engineering manager, support lead, executive, external customer).
+- As-is vs to-be comparison; goals and non-goals.
+- MoSCoW scope: 13 MVP must-haves, Phase 2 should-haves (status page,
+  monitoring/ticketing integrations, metrics), Phase 3 could-haves (AI
+  summaries/drafts, change correlation, automation).
+- Functional requirements with IDs across declaration, people, context,
+  communication, actions, documentation, analytics, admin.
+- 8 user stories with acceptance criteria.
+- Non-functional requirements (top one: the product must stay up when
+  the customer's production is down), domain model, default SEV1-SEV4
+  model, integrations, KPIs (MTTA, MTTR, update adherence, postmortem
+  completion, etc.), competitive landscape and positioning hypothesis,
+  assumptions/constraints/risks.
+- 10 open questions for stakeholders (internal tool vs SaaS, chat
+  platform, build vs integrate paging, status page in MVP, compliance,
+  AI appetite, mobile) and next steps (wireframes, PRD, tech design,
+  pilot).
+Committed and pushed analysis.md and this log to origin main.
