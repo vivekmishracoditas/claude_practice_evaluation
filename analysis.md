@@ -5,7 +5,7 @@
 | **Document** | Business Analysis / Requirements Discovery |
 | **Role** | Business Analyst |
 | **Date** | 2026-12-17 |
-| **Status** | Draft v1 for review |
+| **Status** | Draft v2, stakeholder decisions recorded (see Section 16) |
 | **Working product name** | *IncidentHub* (placeholder) |
 
 ---
@@ -143,40 +143,48 @@ So the product's job is to:
 ## 6. Scope and Prioritisation (MoSCoW)
 
 ### 6.1 MVP: Must have
-1. Incident declaration (web + chat command) with title, severity, affected services, description.
+Delivered as a **responsive web app + Slack app**, for **one organisation** (internal tool, designed to become multi-tenant SaaS later).
+
+1. Incident declaration (web + Slack slash command) with title, severity, affected services, description.
 2. Incident page: status, severity, impact summary, roles, participants, live timeline.
 3. Roles: Incident Commander, Communications Lead, responders; assign, reassign, handoff.
-4. Basic service catalog: services with owning team and on-call contact.
-5. Paging/notification of the on-call for affected services, with acknowledgement and escalation.
-6. Auto-created chat channel per incident, two-way sync of key messages to the timeline.
-7. Status updates: compose with templates, reminder cadence by severity, publish to internal channels and email.
+4. Basic service catalog: services with owning team, linked to the team's schedule in the existing paging tool.
+5. Paging of the on-call for affected services **through the existing paging tool (PagerDuty / Opsgenie)**: trigger pages, read who is on call, show acknowledgement and escalation on the timeline.
+6. Auto-created Slack channel per incident, two-way sync of key messages to the timeline.
+7. Status updates: compose with templates, reminder cadence by severity, publish to internal Slack channels and email.
 8. Action items: create, assign, status, during and after the incident.
 9. Automatic timeline of all state changes, role changes, updates, and pinned messages.
 10. Postmortem template pre-filled from incident data, with owner and due date.
 11. Incident list with search and filters (status, severity, service, date).
 12. Authentication (SSO) and role-based access control.
 13. Audit log of all changes.
+14. **Private (restricted) incidents** for security incidents: same workflow, visible only to invited people, no broad announcements.
+15. Default **SEV1–SEV4** severity model (Section 11), editable by admins.
 
 ### 6.2 Should have (Phase 2)
-- Public status page with subscriber notifications.
+- Public status page with subscriber notifications and approved external updates.
 - Integrations with monitoring/alerting tools (alerts open or attach to incidents).
 - Two-way sync of follow-up actions with ticketing tools.
-- On-call schedules and rotations built in (if not delegated to an existing paging tool).
 - Runbook linking per service, with checklists inside the incident.
 - Metrics dashboard: MTTA, MTTR, incidents by severity/service, postmortem and follow-up completion.
 - Video/voice bridge auto-creation.
-- Mobile-friendly experience and push notifications.
+- Microsoft Teams support.
 
 ### 6.3 Could have (Phase 3)
-- AI assistance: summarise the incident for late joiners, draft stakeholder updates, draft postmortem narrative, suggest similar past incidents.
+- AI assistance, **opt-in per workspace, human review before anything is published**: summarise the incident for late joiners, draft stakeholder updates, draft postmortem narrative, suggest similar past incidents.
 - Change correlation: show recent deploys and config changes for affected services.
 - Customer-impact estimation (affected users, revenue at risk).
 - Workflow automation rules ("when SEV1 is declared, page exec on-call and open bridge").
 - Incident drills / game days mode.
+- Multi-tenant SaaS: self-serve sign-up, workspace onboarding, billing.
+- Formal compliance (SOC 2 / ISO 27001, data residency) once sold as SaaS.
 
 ### 6.4 Won't have (this release)
 - Built-in metric collection or log storage.
 - Automated remediation actions on production systems.
+- Built-in on-call scheduling, rotations, and SMS/phone paging (delegated to the existing paging tool).
+- Native iOS/Android app (responsive web and Slack mobile cover phones).
+- Billing and self-serve sign-up.
 
 ---
 
@@ -194,6 +202,7 @@ IDs: `FR-<area>-<n>`. Priority: M = Must, S = Should, C = Could.
 | FR-DEC-5 | Severity can be changed during the incident; a change triggers re-evaluation of paging and update cadence. | M |
 | FR-DEC-6 | Incidents can be opened automatically from an incoming alert. | S |
 | FR-DEC-7 | Incidents can be merged, or linked as related. | S |
+| FR-DEC-8 | An incident can be marked private (e.g. security incidents): visible only to invited people, private Slack channel, excluded from broad announcements and general search. | M |
 
 ### 7.2 People coordination (PPL)
 | ID | Requirement | Priority |
@@ -201,8 +210,8 @@ IDs: `FR-<area>-<n>`. Priority: M = Must, S = Should, C = Could.
 | FR-PPL-1 | Roles: Incident Commander (exactly one), Communications Lead, Scribe (optional), Responders. | M |
 | FR-PPL-2 | The declarer becomes IC by default until reassigned. | M |
 | FR-PPL-3 | Role handoff records who handed to whom and when; the new holder is notified. | M |
-| FR-PPL-4 | On declaration, the on-call person for each affected service is paged. | M |
-| FR-PPL-5 | Pages need acknowledgement; unacknowledged pages escalate per policy (e.g. after 5 min to secondary, then manager). | M |
+| FR-PPL-4 | On declaration, the on-call person for each affected service is paged via the integrated paging tool (PagerDuty / Opsgenie). | M |
+| FR-PPL-5 | Acknowledgement and escalation follow the paging tool's escalation policy; the product shows page, acknowledge and escalation events on the timeline. | M |
 | FR-PPL-6 | The IC can add people or teams to the incident by name, team or service. | M |
 | FR-PPL-7 | A dedicated chat channel is created per incident, with responders invited. | M |
 | FR-PPL-8 | A voice/video bridge link is created and shown on the incident page. | S |
@@ -226,7 +235,7 @@ IDs: `FR-<area>-<n>`. Priority: M = Must, S = Should, C = Could.
 | FR-COM-3 | Publish one update to multiple destinations: incident channel, broader announcement channel, email lists. | M |
 | FR-COM-4 | Stakeholders can subscribe to an incident or to all incidents for a service/severity. | S |
 | FR-COM-5 | Public status page with component status and incident history; customer-facing updates require explicit approval. | S |
-| FR-COM-6 | AI-drafted updates from the timeline, edited by a human before publishing. | C |
+| FR-COM-6 | AI-drafted updates from the timeline, edited by a human before publishing (opt-in per workspace). | C |
 
 ### 7.5 Action tracking (ACT)
 | ID | Requirement | Priority |
@@ -275,8 +284,8 @@ IDs: `FR-<area>-<n>`. Priority: M = Must, S = Should, C = Could.
 
 **US-2 Page the right people (Marcus, IC)**
 *As an IC, I want the on-call for affected services paged automatically so that I don't have to look up who to call.*
-- When affected services are set, their on-call contacts are paged.
-- If a page is not acknowledged within the configured time, it escalates to the next level, and the escalation appears on the timeline.
+- When affected services are set, their on-call contacts are paged through the integrated paging tool.
+- If a page is not acknowledged, the paging tool's escalation policy applies, and page, acknowledge and escalation events appear on the timeline.
 
 **US-3 Bring a late joiner up to speed (Responder)**
 *As someone joining mid-incident, I want a current summary so that I don't interrupt the team asking what's going on.*
@@ -316,11 +325,12 @@ IDs: `FR-<area>-<n>`. Priority: M = Must, S = Should, C = Could.
 | NFR-1 | **Availability** | The product must be up when the customer's production is down. Target 99.95%+, hosted on infrastructure independent of customers' stacks, multi-region. **This is the most critical NFR.** |
 | NFR-2 | **Graceful degradation** | If an integration (chat, paging, ticketing) is down, core incident page, timeline, and updates still work; queued actions retry. |
 | NFR-3 | **Performance** | Declare-to-page under 30 seconds; incident page loads under 2 seconds; timeline updates in near real time (under 2 seconds). |
-| NFR-4 | **Notification reliability** | Pages delivered via at least two channels (push, SMS, phone call) with delivery confirmation. |
-| NFR-5 | **Security** | SSO (SAML/OIDC), MFA, RBAC, encryption in transit and at rest; some incidents (e.g. security breaches) restricted to named people. |
+| NFR-4 | **Notification reliability** | Paging is delegated to the paging tool (which owns multi-channel delivery); our calls to it retry and failures are shown to the IC with a fallback (Slack DM + email). |
+| NFR-5 | **Security** | SSO (SAML/OIDC), MFA, RBAC, encryption in transit and at rest; private incidents restricted to named people. |
 | NFR-6 | **Auditability** | Immutable audit log of every change, including edits to timeline and postmortems. |
-| NFR-7 | **Compliance** | Support for SOC 2 / ISO 27001 evidence, data retention policies, data residency options. |
-| NFR-8 | **Usability** | Usable by a stressed, sleepy engineer on a phone: minimal mandatory fields, clear next steps, mobile-friendly. |
+| NFR-7 | **Compliance** | No formal certification in MVP; follow good practice (SSO, audit log, encryption, retention settings). SOC 2 / ISO 27001 and data residency are planned for the SaaS phase. |
+| NFR-8 | **Usability** | Usable by a stressed, sleepy engineer on a phone: minimal mandatory fields, clear next steps, responsive web layout; Slack covers quick actions on mobile. |
+| NFR-12 | **Multi-tenancy readiness** | MVP serves one organisation, but every record carries an organisation/workspace id and access checks are scoped by it, so the product can become multi-tenant SaaS without a data migration. |
 | NFR-9 | **Accessibility** | WCAG 2.1 AA. |
 | NFR-10 | **Scalability** | Support organisations with thousands of users, hundreds of services, and many concurrent incidents. |
 | NFR-11 | **Interoperability** | Public API and webhooks for all core objects (incidents, updates, actions, timeline). |
@@ -361,11 +371,12 @@ IDs: `FR-<area>-<n>`. Priority: M = Must, S = Should, C = Could.
 
 | Category | Purpose | Priority |
 |----------|---------|----------|
-| Chat (e.g. Slack, Microsoft Teams) | Declare, channel per incident, commands, updates, timeline capture | Must |
-| Email / SMS / voice / push | Paging and notifications | Must |
+| Slack | Declare, channel per incident, commands, updates, timeline capture | Must |
+| Microsoft Teams | Same as Slack, for Teams users | Should (Phase 2) |
+| Paging / on-call tools (PagerDuty, Opsgenie) | Trigger pages, read on-call schedules, receive acknowledge/escalation events | Must |
+| Email | Stakeholder updates and fallback notifications | Must |
 | SSO identity providers | Authentication, user provisioning | Must |
 | Monitoring & alerting tools | Alerts open or attach to incidents | Should |
-| Existing paging / on-call tools | Use their schedules instead of building our own | Should |
 | Ticketing (e.g. Jira, Linear) | Follow-up action sync | Should |
 | Video conferencing | Auto-create bridge | Should |
 | CI/CD and change tracking | Recent deploys for affected services | Could |
@@ -375,17 +386,19 @@ IDs: `FR-<area>-<n>`. Priority: M = Must, S = Should, C = Could.
 
 ## 13. Success Metrics (KPIs)
 
+**Primary KPIs for the first release (agreed):** MTTR, Time to first update, Adoption. Baselines must be measured before rollout. The other metrics are tracked as secondary.
+
 | Metric | Definition | Target direction |
 |--------|------------|------------------|
+| **MTTR** ★ primary | Detection to resolution | ↓ (e.g. 20–30% in 6 months) |
+| **Time to first update** ★ primary | Declaration to first stakeholder update | ↓ (< 15 min for SEV1) |
+| **Adoption** ★ primary | % of incidents managed in the product vs outside it | ↑ (> 95%) |
 | **MTTA** | Time from detection to first responder acknowledgement | ↓ |
 | **Time to mobilize** | Declaration to IC + responders engaged | ↓ |
-| **MTTR** | Detection to resolution | ↓ (e.g. 20–30% in 6 months) |
-| **Time to first update** | Declaration to first stakeholder update | ↓ (< 15 min for SEV1) |
 | **Update cadence adherence** | % of required updates published on time | ↑ (> 90%) |
 | **Postmortem completion** | % of SEV1/SEV2 incidents with a published postmortem by due date | ↑ (> 90%) |
 | **Follow-up closure rate** | % of follow-up actions closed within target | ↑ |
 | **Repeat incidents** | Incidents with the same root-cause category within 90 days | ↓ |
-| **Adoption** | % of incidents managed in the product vs outside it | ↑ (> 95%) |
 | **Responder satisfaction** | Post-incident pulse survey | ↑ |
 
 ---
@@ -399,16 +412,16 @@ IDs: `FR-<area>-<n>`. Priority: M = Must, S = Should, C = Could.
 | Status pages | Atlassian Statuspage, Instatus | Communication only, no response workflow |
 | ITSM | ServiceNow, Jira Service Management | Heavyweight, process-centric, slow for engineering teams |
 
-**Positioning hypothesis:** an opinionated, chat-first incident workspace that captures the timeline automatically and produces the postmortem for you, aimed at engineering teams of 20–500 who have outgrown "a Slack channel and a Google Doc" but don't want enterprise ITSM.
+**Positioning hypothesis (for the later SaaS phase; the MVP is an internal tool):** an opinionated, chat-first incident workspace that captures the timeline automatically and produces the postmortem for you, aimed at engineering teams of 20–500 who have outgrown "a Slack channel and a Google Doc" but don't want enterprise ITSM.
 
 ---
 
 ## 15. Assumptions, Constraints, Risks
 
 ### 15.1 Assumptions
-- A1. Target teams already use a chat tool and at least one monitoring tool.
+- A1. The organisation uses Slack and at least one monitoring tool.
 - A2. Teams accept a lightweight incident process (roles, severities, postmortems); the product can ship sensible defaults.
-- A3. Some customers will keep their existing paging tool; we must integrate rather than replace.
+- A3. The organisation already uses PagerDuty or Opsgenie for on-call schedules and paging; we integrate rather than replace.
 
 ### 15.2 Constraints
 - C1. Must be independent from customer infrastructure to stay available during their outages.
@@ -422,30 +435,41 @@ IDs: `FR-<area>-<n>`. Priority: M = Must, S = Should, C = Could.
 | Alert/notification fatigue | Responders ignore pages | Dedupe, severity-based routing, quiet hours for low severity |
 | Postmortems seen as blame | People avoid documenting | Blameless template and guidance, focus on systems |
 | Integration sprawl | High build and maintenance cost | Prioritise top chat, paging, ticketing tools; public API and webhooks for the rest |
+| Dependency on the paging tool | If PagerDuty/Opsgenie is down, pages may not go out | Show paging failures to the IC; fall back to Slack DM + email; retry |
+| Internal-first shortcuts block SaaS later | Costly rework | Workspace id on every record and tenant-scoped access from day one (NFR-12) |
 | Sensitive information leaks in public updates | Legal/reputation damage | Approval step for external updates, separate internal and external fields |
 
 ---
 
-## 16. Open Questions for Stakeholders
+## 16. Stakeholder Decisions
 
-1. **Target customer:** internal tool for one organisation, or a multi-tenant SaaS product for many companies?
-2. **Chat platform:** which one(s) must be supported first (Slack, Teams, Google Chat)?
-3. **Paging:** build our own on-call scheduling and paging, or integrate with an existing tool first?
-4. **Status page:** is a public customer status page in scope for the MVP?
-5. **Severity definitions:** adopt the proposed SEV1–SEV4 model or an existing internal one?
-6. **Compliance:** any regulatory requirements (SOC 2, ISO, HIPAA, GDPR, data residency)?
-7. **Security incidents:** do they follow the same flow, with restricted visibility, or a separate flow?
-8. **AI features:** appetite and data-privacy constraints for sending incident data to an AI model?
-9. **Platform:** web-only MVP, or a native mobile app needed from day one?
-10. **Success criteria:** which 2–3 KPIs will define success for the first release?
+All ten open questions were answered on 2026-12-17. The scope, requirements, and NFRs above already reflect these decisions.
+
+| # | Question | Decision | Impact on scope |
+|---|----------|----------|-----------------|
+| 1 | Target customer | **Internal tool first, SaaS later** | One organisation in MVP; workspace id on every record (NFR-12); billing and self-serve sign-up deferred to Phase 3 |
+| 2 | Chat platform | **Slack first** | Slack app in MVP; Microsoft Teams in Phase 2 |
+| 3 | Paging | **Integrate with existing paging tool first** | PagerDuty / Opsgenie integration is Must; built-in on-call scheduling and SMS/phone paging are Won't have |
+| 4 | Public status page | **Phase 2** | MVP updates go to internal Slack channels and email only |
+| 5 | Severity model | **Proposed SEV1–SEV4** | Default model in MVP (Section 11), editable by admins |
+| 6 | Compliance | **None for MVP** | Good practice only (SSO, audit log, encryption); SOC 2 / ISO / data residency in the SaaS phase |
+| 7 | Security incidents | **Same flow, restricted visibility** | Private incidents in MVP (FR-DEC-8) |
+| 8 | AI features | **Phase 3, opt-in** | No AI in MVP; later switched on per workspace with human review before publishing |
+| 9 | Platform | **Responsive web + Slack** | No native mobile app; web layout must work on phones |
+| 10 | Success KPIs | **MTTR, Time to first update, Adoption** | Primary KPIs (Section 13); baselines measured before rollout |
+
+### 16.1 Remaining questions
+- Which paging tool does the organisation use today: PagerDuty, Opsgenie, or both?
+- Which SSO provider (e.g. Google Workspace, Okta, Azure AD)?
+- Which ticketing tool should follow-up actions sync to in Phase 2 (e.g. Jira, Linear)?
 
 ---
 
 ## 17. Recommended Next Steps
 
-1. Review this analysis with stakeholders; answer the open questions (Section 16).
-2. Confirm MVP scope (Section 6.1) and the default severity model (Section 11).
+1. ~~Review this analysis with stakeholders; answer the open questions.~~ Done (Section 16).
+2. Answer the remaining questions (Section 16.1).
 3. Produce user journey maps and low-fidelity wireframes for: declare, incident page, publish update, postmortem.
 4. Write the Product Requirements Document (PRD) and break MVP into epics and stories.
-5. Technical design: architecture, data model, integration approach, availability strategy.
-6. Plan a pilot with one or two engineering teams; measure baseline MTTA/MTTR before rollout.
+5. Technical design: architecture, data model, Slack and paging integrations, availability strategy.
+6. Plan a pilot with one or two engineering teams; measure baseline MTTR, time to first update, and current tool usage before rollout.

@@ -1,0 +1,33 @@
+=====================================================================
+Conversation 8
+Date: 2026-12-17
+Topic: Answer open questions in the incident product analysis
+=====================================================================
+
+USER:
+Go through questions
+
+CLAUDE:
+Went through the 10 open questions from analysis.md Section 16 in three
+rounds of multiple-choice questions. The user's decisions:
+1. Target customer: internal tool first, SaaS later.
+2. Chat platform: Slack first.
+3. Paging: integrate with an existing paging tool (PagerDuty/Opsgenie).
+4. Public status page: Phase 2.
+5. Severity model: proposed SEV1-SEV4.
+6. Compliance: none for MVP.
+7. Security incidents: same flow, restricted visibility.
+8. AI features: Phase 3, opt-in.
+9. Platform: responsive web + Slack (no native app).
+10. Success KPIs: MTTR, Time to first update, Adoption.
+
+Updated analysis.md to v2 to reflect them: Section 16 is now a decisions
+table with the impact of each; MVP scope gained private incidents and
+the SEV1-SEV4 default and now pages via PagerDuty/Opsgenie through Slack;
+built-in on-call scheduling, native mobile app and billing moved to
+Won't have; Teams moved to Phase 2; SaaS onboarding/billing, formal
+compliance and opt-in AI in Phase 3. Added FR-DEC-8 (private incidents),
+NFR-12 (workspace id on every record for later multi-tenancy), revised
+paging/compliance NFRs, integrations, assumptions, risks, marked the 3
+primary KPIs, and listed remaining questions (which paging tool, SSO
+provider, ticketing tool). Committed and pushed to origin main.
