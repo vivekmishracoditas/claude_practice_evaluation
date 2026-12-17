@@ -1,0 +1,17 @@
+=====================================================================
+Conversation 3
+Date: 2026-12-17
+Topic: Set git user name
+=====================================================================
+
+USER:
+git config --global user.name "Vivek Mishra"
+
+CLAUDE:
+Set the global git name to Vivek Mishra (replacing "Your Name").
+
+Action taken:
+  git config --global user.name "Vivek Mishra"
+
+Next: set user.email to an address on the GitHub account, then
+re-author the first commit and force-push.

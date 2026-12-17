@@ -1,0 +1,15 @@
+=====================================================================
+Conversation 2
+Date: 2026-12-17
+Topic: Git name set to the placeholder by mistake
+=====================================================================
+
+USER:
+(ran in terminal)
+git config --global user.name "Your Name"
+
+CLAUDE:
+Pointed out that the placeholder was copied literally, so the global
+git name was now "Your Name". Gave the command again to set a real
+name, then the user.email command and the amend + force-push to
+re-author the first commit.

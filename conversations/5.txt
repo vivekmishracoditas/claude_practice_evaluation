@@ -1,0 +1,24 @@
+=====================================================================
+Conversation 5
+Date: 2026-12-17
+Topic: Create the conversations folder
+=====================================================================
+
+USER:
+on the repo, create a conversation folder and going ahead all our
+conversations will be added to that folder like 1.txt, 2.txt and so
+on
+
+CLAUDE:
+Created conversations/ at the root of the claude_practice_evaluation
+repo, using the same format as dabba_food_project/conversations: one
+numbered file per exchange (the user's message and Claude's reply).
+
+What was added:
+  - conversations/1.txt to 4.txt: the earlier exchanges in this
+    session (repo setup, git name and email).
+  - conversations/5.txt: this exchange.
+  - CLAUDE.md at the repo root with the rule, so future sessions
+    keep adding the next numbered file and push it with the work.
+
+Committed and pushed to main.

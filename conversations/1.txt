@@ -1,0 +1,28 @@
+=====================================================================
+Conversation 1
+Date: 2026-12-17
+Topic: Initialise the claude_practice_evaluation repo
+=====================================================================
+
+USER:
+(pasted GitHub's new-repository quick-start commands)
+echo "# claude_practice_evaluation" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/vivekmishracoditas/claude_practice_evaluation.git
+git push -u origin main
+
+CLAUDE:
+Ran the commands in /Users/coditas-p/Desktop/AIPractice. main is
+pushed to vivekmishracoditas/claude_practice_evaluation and tracks
+origin/main.
+
+Result:
+  - One commit (first commit) containing only README.md.
+  - dabba_food_project/ is its own git repo with its own remote, so
+    it is not part of this repo (shows as untracked).
+  - No git name/email was configured, so git auto-filled the author
+    as coditas-p <coditas-p@Viveks-MacBook-Pro.local>. Suggested
+    setting user.name / user.email, then amending and force-pushing.
