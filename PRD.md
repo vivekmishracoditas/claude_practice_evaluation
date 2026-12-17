@@ -472,7 +472,30 @@ P1 stories are scheduled after their milestone's P0 stories and may move to the 
 
 ---
 
-## 15. Glossary
+## 15. Technical Decisions (architecture inputs, 2026-12-17)
+
+| Topic | Decision |
+|-------|----------|
+| Cloud (target) | **AWS** |
+| Isolation from production | **Not now: demo setup first.** Separate account + region is the target for the real rollout |
+| Tech stack | **TypeScript full stack**: Node.js API, React (Next.js) web app, PostgreSQL for the real build |
+| Timeline | **Working MVP demo in ~20 minutes** |
+
+### 15.1 Demo MVP scope (20-minute build)
+
+Given the timebox, the first build is a **runnable demo**, not the production system:
+
+- **One Next.js app** (UI + API routes), run locally; no cloud deployment yet.
+- **Storage:** local file/SQLite instead of PostgreSQL; same data model, so it can move later.
+- **No real integrations:** Slack, PagerDuty/Opsgenie, email, and SSO are **simulated** (user picker instead of sign-in, "paged" and "posted to Slack" events written to the timeline).
+- **Covers the core loop:** declare incident (title, severity, services, private) → incident page with status, roles, current summary → automatic timeline → status updates with templates → action items → resolve → pre-filled postmortem draft → incident list.
+- **Out of the demo:** reminders, escalation, permissions, audit log, search, KPI report, admin settings (seeded defaults instead).
+
+Deferred until after the demo: recovery targets (RTO/RPO), scale validation, deployment model, Slack plan and app approval, email service, on-call for IncidentHub itself.
+
+---
+
+## 16. Glossary
 
 | Term | Meaning |
 |------|---------|
