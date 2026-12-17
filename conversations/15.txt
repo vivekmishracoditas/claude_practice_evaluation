@@ -1,0 +1,30 @@
+=====================================================================
+Conversation 15
+Date: 2026-12-17
+Topic: Merge demo PR; write ARCHITECTURE.md
+=====================================================================
+
+USER:
+merge it and create a proper architecture.md with proper sections wise like backend, frontend, design, other fields too which will have full architecture details but to the point
+
+CLAUDE:
+Merged PR #6 (IncidentHub demo MVP) into main and pulled.
+
+Wrote ARCHITECTURE.md covering both the demo as built and the
+production target on AWS:
+1 principles; 2 system context; 3 demo vs production table;
+4 frontend (Next.js 16 App Router, routes, data flow, live updates, code
+layout); 5 backend (monorepo web/api/worker + domain/db/integrations
+packages, domain modules and events, state machine, REST API, pg-boss
+jobs); 6 data (RDS PostgreSQL, Prisma, full schema, indexes, tenant
+scoping with RLS, append-only rules); 7 integrations (Slack Bolt,
+PagerDuty/Opsgenie, SES, SSO behind adapter interfaces); 8 key flows;
+9 design (UI principles, incident page layout, visual language,
+accessibility); 10 security; 11 reliability (separate account/region,
+degraded mode, RTO 1h / RPO 5 min proposed); 12 AWS infrastructure and
+CI/CD (ECS Fargate, CDK, GitHub Actions); 13 observability; 14
+performance; 15 testing; 16 demo-to-production migration path; 17 ADR
+summary; 18 open items.
+Noted a demo gap honestly: task and note actions don't check
+private-incident membership yet.
+Opened a PR with ARCHITECTURE.md and this log; not merged yet.
