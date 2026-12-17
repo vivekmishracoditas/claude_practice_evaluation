@@ -1,0 +1,36 @@
+=====================================================================
+Conversation 14
+Date: 2026-12-17
+Topic: Merge PRs #4/#5 and build the IncidentHub demo MVP
+=====================================================================
+
+USER:
+Merge and build
+
+CLAUDE:
+Merged PR #4 (create-pr skill, PR rules) and PR #5 (technical decisions,
+demo scope) into main and pulled.
+
+Built the demo MVP in incidenthub/ (Next.js 16, React 19, TypeScript):
+- Scaffolded with create-next-app; turned off cacheComponents for the
+  demo; storage is data/db.json (gitignored), seeded with one closed
+  incident.
+- Users, services and SEV1-SEV4 rules in src/lib/config.ts; permissions,
+  update templates, countdown and postmortem builder in src/lib/logic.ts;
+  all mutations as server actions in src/app/actions.ts.
+- Pages: incident list (open / closed, private ones hidden), declare form,
+  incident page (status flow, severity, summary + impact, roles, services
+  with on-call, tasks, update composer with templates and next-update
+  countdown, timeline with notes / pinned Slack messages, auto refresh),
+  postmortem editor (draft -> review -> publish closes the incident).
+- Simulated: SSO (user picker), Slack channel/announcements, PagerDuty
+  paging, email.
+- Added .claude/launch.json to run it from the repo root.
+
+Tested in the browser: declared a SEV1 (channel, IC/exec paged,
+announcement, 30-min countdown), saved summary, made Sam Comms Lead,
+added a task, published an update, resolved (postmortem draft owned by
+Aisha), switched to Aisha and published it (incident Closed). Found and
+fixed a bug where the update template kept the old summary. Checked a
+private SEV2: hidden from Leo, visible to Aisha, no announcement.
+typecheck and lint clean. Opened a PR; not merged yet.
