@@ -224,7 +224,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ id: s
             <h2>Tasks ({inc.actions.filter((a) => a.status !== "done").length} open)</h2>
             <ul className="plain">
               {inc.actions.map((a) => (
-                <li key={a.id} className={`task ${a.status}`}>
+                <li key={`${a.id}-${a.status}`} className={`task ${a.status}`}>
                   <form action={setActionStatus} className="row">
                     {hidden}
                     <input type="hidden" name="actionId" value={a.id} />

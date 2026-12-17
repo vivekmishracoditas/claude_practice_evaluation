@@ -1,0 +1,38 @@
+=====================================================================
+Conversation 16
+Date: 2026-12-17
+Topic: Merge architecture PR; test cases doc with screenshots
+=====================================================================
+
+USER:
+merge it and Create a proper test cases doc that what test cases we executed and how we tested, also if possible, attach screenshots of the screens and flows that we tested, create-pr
+
+CLAUDE:
+Merged PR #7 (ARCHITECTURE.md) and pulled main.
+
+Re-ran the demo tests end to end in the built-in browser on fresh data
+(desktop 1280x900 and mobile 375x812) and captured 18 screenshots into
+docs/testing/screenshots/. Covered: list, declare SEV1 with paging and
+announcement, summary, Comms Lead, tasks, templated update, pinned Slack
+note, timeline, overdue reminder (timestamps shifted -45 min), non-IC
+permissions, monitoring -> resolved, pre-filled postmortem review and
+publish (incident closed), private incident hidden from an uninvited
+user, severity upgrade/downgrade paging, IC handoff, SEV3 auto-close,
+reopen, mobile layout, header user picker.
+
+Bugs found and fixed in the demo:
+- BUG-2 task status dropdown showed "Open" after marking Done (keyed row
+  by status).
+- BUG-3 pages overflowed on a 375 px phone (502 px wide); CSS fixes and a
+  scrollable incident table; all 4 pages now 375 px.
+- BUG-4 header user picker kept showing the previous user after switching
+  (keyed picker by user).
+(BUG-1, stale update template, was fixed in PR #6.)
+Typecheck and lint clean.
+
+Wrote TESTING.md: environment, method and helpers, test users, 31 test
+cases with steps / expected / result / screenshot links, bugs table,
+known gaps (private-incident check missing on task/note actions, real
+integrations, automated tests, concurrency, cross-browser, load), and a
+screenshot index. Shipped with create-pr on branch docs/testing-report:
+opened the PR, merged it, switched to main and pulled.
