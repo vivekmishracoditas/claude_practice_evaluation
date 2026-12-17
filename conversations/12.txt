@@ -1,0 +1,37 @@
+=====================================================================
+Conversation 12
+Date: 2026-12-17
+Topic: Is MVP analysis done? Open questions before architecture
+=====================================================================
+
+USER:
+is our analysis done for the MVP, also is any open question before we architect our product?
+
+CLAUDE:
+Answered: the requirements side is done for the MVP (analysis.md v2
+with all 10 decisions; PRD.md with scope, 11 epics, acceptance criteria,
+NFRs, release plan). Not done: wireframes/user journey maps (needed
+before UI build, not before architecture).
+
+Open questions from the docs, split by whether they block architecture:
+- Low impact on architecture: paging tool (PagerDuty/Opsgenie/both;
+  design an adapter either way), SSO provider (standard OIDC/SAML).
+- Not blocking: Slack channel names, exec sponsor and pilot teams,
+  Phase 2 ticketing tool.
+
+New questions an architect needs that were never asked:
+1. Hosting: which cloud, and how is it kept independent of production
+   (separate account/region/provider)?
+2. Tech stack and team skills (language, frontend, database preferences).
+3. Team size and MVP deadline (shapes monolith vs services; recommend a
+   modular monolith).
+4. Recovery targets: RTO/RPO, backups.
+5. Confirm scale assumptions (2,000 users, 500 services, 20 concurrent
+   incidents).
+6. Slack setup: standard workspace or Enterprise Grid; app approval
+   policy.
+7. Email sending service.
+8. Deployment/ops: CI/CD, containers vs serverless, who runs it on call.
+
+Offered to go through the blocking questions next. Committed this log on
+branch chore/log-conversation-12 and opened a PR.
