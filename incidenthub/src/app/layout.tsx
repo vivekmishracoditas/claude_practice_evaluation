@@ -19,7 +19,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Link href="/" className="brand">
             IncidentHub <span className="muted">demo</span>
           </Link>
-          <UserPicker users={USERS} currentId={user.id} />
+          <UserPicker key={user.id} users={USERS} currentId={user.id} />
         </header>
         <main>{children}</main>
       </body>

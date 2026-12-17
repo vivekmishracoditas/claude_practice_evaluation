@@ -35,6 +35,7 @@ function Table({ title, rows, empty }: { title: string; rows: ReturnType<typeof 
       {rows.length === 0 ? (
         <p className="muted">{empty}</p>
       ) : (
+        <div className="tablewrap">
         <table>
           <thead>
             <tr>
@@ -59,6 +60,7 @@ function Table({ title, rows, empty }: { title: string; rows: ReturnType<typeof 
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </section>
   );
