@@ -27,9 +27,19 @@ At the end of every turn:
    taken, results, and anything left open>
    ```
 
-3. Commit it with the turn's other changes (or on its own) and push to
-   `origin main`, so the log on GitHub stays current.
+3. Commit it with the turn's other changes (or on its own) on that
+   turn's branch and include it in the pull request (see Git workflow
+   below). Never push it directly to `main`.
 
 This applies even when the session's working directory is a subfolder
 (for example `dabba_food_project/`, which is a separate repo with its own
 `conversations/` folder - do not mix the two logs).
+
+## Git workflow (always do this)
+
+- Never push directly to `main`.
+- For each change, create a branch with a descriptive name (for example
+  `docs/incident-prd`, `feat/slack-declare`, `fix/timeline-order`).
+- Commit messages are short: 1-2 lines max.
+- Push the branch and open a pull request against `main`.
+- Merge the pull request only after the user explicitly says to merge it.

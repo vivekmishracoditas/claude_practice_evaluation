@@ -1,0 +1,34 @@
+=====================================================================
+Conversation 9
+Date: 2026-12-17
+Topic: Write the PRD; switch to branch + PR workflow
+=====================================================================
+
+USER:
+write the PRD, and going ahead, do not directly push to main, create a branch with proper name and proper commit message (1 - 2 lines max) and the open the pr, I will give you go ahead to merge the pr then merge
+
+CLAUDE:
+Saved the new rule (never push to main; named branch, 1-2 line commit
+message, open a PR, merge only on the user's go-ahead) to memory and to
+a new "Git workflow" section in CLAUDE.md; the conversation-log rule now
+says the log file goes in the turn's PR instead of being pushed to main.
+
+On branch docs/incident-prd, wrote PRD.md for the IncidentHub MVP, built
+on analysis.md v2 decisions:
+- Overview, goals, primary KPIs with targets and baseline plan, non-goals.
+- Users/personas, incident statuses and transitions, SEV1-SEV4 rules
+  (paging, update cadence, postmortem, announcements; default SEV3 on
+  declare), incident roles and workspace permission matrix (admins
+  cannot see private incidents unless invited).
+- Five user journeys (declare at 2 a.m., run response, publish update,
+  resolve and review, private security incident).
+- 11 epics with P0/P1 stories, acceptance criteria and traceability to
+  analysis.md FR IDs: foundations (SSO, RBAC, audit, workspace scoping),
+  service catalog + PagerDuty/Opsgenie paging, declaration/lifecycle,
+  incident page + Slack channel + roles, automatic timeline, updates and
+  reminders, action items, postmortems, list/search, admin, KPI report.
+- Slack command spec, notification matrix, data model, NFRs with
+  numbers, release plan (M0-M3, pilot, internal GA), dependencies,
+  risks, open questions, glossary.
+Committed, pushed the branch and opened a PR against main; waiting for
+the user's go-ahead to merge.
