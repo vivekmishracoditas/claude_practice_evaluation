@@ -1,0 +1,37 @@
+=====================================================================
+Conversation 19
+Date: 2026-12-17
+Topic: Add how_to_use.md and ship via create-pr
+=====================================================================
+
+USER:
+create a file name how_to_use.md and add proper to the point details, add dummy user details and also details about how to seup the project - create-pr
+
+CLAUDE:
+Read the IncidentHub demo (incidenthub/README.md, package.json,
+src/lib/config.ts, src/lib/db.ts, src/lib/logic.ts, src/app/actions.ts and
+the incident pages) and wrote how_to_use.md at the repo root with:
+- Setup: prerequisites (Node.js 20.9+, npm, Git; no DB/keys/.env needed),
+  clone/install/run commands, other npm commands, data file and reset,
+  troubleshooting.
+- Dummy users: the 9 fictional demo users (Priya, Marcus, Sam, Raj, Mei,
+  Aisha, Omar, Leo, Dana) with IDs, roles and what to use each for;
+  sign-in is a header picker with no passwords. Services with on-call and
+  managers, and a "who can do what" permissions table.
+- Severity rules and status flow.
+- A step-by-step walkthrough (declare SEV1, hand off IC, assign roles,
+  publish update, tasks, resolve, publish postmortem, private incident).
+- What is simulated, plus the known private-incident gap.
+Checked the walkthrough against the code and corrected it: the declarer
+becomes IC (Marcus is only paged), only the IC changes status/severity/
+roles, and the postmortem owner is the first service's manager.
+
+Another session had merged PRs #11 and #12 (HANDOVER.md, RUNBOOK.md,
+README index) meanwhile. This log was first written over that session's
+conversations/18.txt by mistake; 18.txt was restored from git and this
+log moved to 19.txt. Linked how_to_use.md from the README document index
+and pointed it at RUNBOOK.md.
+
+Ran create-pr: branch docs/how-to-use from latest main, committed
+how_to_use.md, README.md and this log, pushed, opened a PR against main,
+merged it, switched back to main and pulled.
